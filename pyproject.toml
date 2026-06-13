@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "langgraph-research-agent"
+version = "0.1.0"
+description = "A LangGraph-based research agent with planner/retriever/analyst/critic nodes, FastAPI service, and Streamlit UI."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "langgraph>=0.2",
+    "langchain-core",
+    "langchain-openai",
+    "langchain-anthropic",
+    "langchain-community",
+    "fastapi",
+    "uvicorn",
+    "pydantic>=2",
+    "pydantic-settings",
+    "streamlit",
+    "arxiv",
+    "langfuse",
+    "httpx",
+    "python-dotenv",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.setuptools]
+packages = ["app", "app.api", "agent", "agent.nodes", "agent.tools", "eval"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+langgraph>=0.2
+langchain-core
+langchain-openai
+langchain-anthropic
+langchain-community
+fastapi
+uvicorn
+pydantic>=2
+pydantic-settings
+streamlit
+arxiv
+langfuse
+httpx
+python-dotenv
+pytest
+pytest-asyncio
