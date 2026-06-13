@@ -2,39 +2,51 @@
 
 from __future__ import annotations
 
-from typing import Annotated, TypedDict
-
 from operator import add
+from typing import Annotated, TypedDict
 
 
 class AgentState(TypedDict, total=False):
     """State threaded through the LangGraph nodes.
 
-    Fields are accumulated across the planner -> retriever -> analyst -> critic
-    pipeline. ``messages`` and ``sources`` use additive reducers so that nodes
-    can append to them without clobbering prior values.
+    The state is accumulated across the planner -> retriever -> analyst ->
+    critic pipeline (with an analyst<-critic reflection loop). ``tool_calls_log``
+    uses an additive reducer so that every node can append audit entries without
+    clobbering the entries written by earlier nodes.
     """
 
-    # The original research question.
-    question: str
+    # The user's research question.
+    query: str
 
-    # Plan produced by the planner node (list of sub-questions / steps).
-    plan: list[str]
+    # Research plan produced by the planner node.
+    plan: str
 
-    # Raw documents/sources retrieved by the retriever node.
-    sources: Annotated[list[dict], add]
+    # Search queries derived by the planner; consumed by the retriever.
+    search_queries: list[str]
 
-    # Analyst's synthesized answer.
+    # Raw arXiv results gathered by the retriever node.
+    search_results: list[dict]
+
+    # Analyst's synthesized analysis.
     analysis: str
 
-    # Critic feedback on the current analysis.
+    # Critic's review of the analysis.
     critique: str
-
-    # Whether the critic accepted the analysis.
-    approved: bool
 
     # Number of reflection loops executed so far.
     reflection_count: int
 
-    # Free-form running log of messages across nodes.
-    messages: Annotated[list[str], add]
+    # Set by the analyst when confidence is low; gates human-in-the-loop review.
+    needs_human_review: bool
+
+    # Optional feedback injected by a human during an interrupt.
+    human_feedback: str | None
+
+    # Final answer, populated by the critic once the analysis is accepted.
+    final_answer: str | None
+
+    # Citations compiled for the final answer.
+    citations: list[str]
+
+    # Append-only audit trail of tool/LLM calls made across all nodes.
+    tool_calls_log: Annotated[list[dict], add]

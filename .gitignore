@@ -30,8 +30,15 @@ htmlcov/
 .vscode/
 *.swp
 
+# Claude Code local settings
+.claude/settings.local.json
+
 # OS
 .DS_Store
 
 # Streamlit
 .streamlit/secrets.toml
+
+# LangGraph checkpoints / SQLite
+checkpoints/
+*.db
